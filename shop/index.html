@@ -14,12 +14,13 @@ function card(p){const c=p.c||{};
  const intro=(c.tagline?`<p class="tagline">${S.esc(c.tagline)}</p>`:'')+(c.description?`<p class="desc">${S.esc(c.description)}</p>`:'');
  const link='/shop/'+p.id+'/';
  if(!p.orderable)return `<div class="prod soon" data-link="${link}" role="link" tabindex="0" aria-label="${S.esc(p.name)} details">${img}<div class="b"><h3>${S.esc(p.name)}</h3>${intro}<div class="pr soon-t">${S.esc(c.status_text||S.STATUS_DEFAULT[p.status]||'Currently unavailable')}</div></div></div>`;
- return `<div class="prod" data-link="${link}" role="link" tabindex="0" aria-label="${S.esc(p.name)} details">${img}<div class="b"><h3>${S.esc(p.name)}</h3>${intro}${p.available===false?`<p>${S.esc(c.out_of_stock_text||'Temporarily out of stock')}</p>`:''}</div></div>`;
+ return `<div class="prod" data-link="${link}" role="link" tabindex="0" aria-label="${S.esc(p.name)} details">${img}<div class="b"><h3>${S.esc(p.name)}</h3>${intro}${p.available===false?`<p>${S.esc(c.out_of_stock_text||'Temporarily out of stock')}</p>`:''}<a class="btn" href="/contact/">Contact us for pricing</a></div></div>`;
 }
 function render(){grid.innerHTML=PS.length?PS.map(card).join(''):'<p class="lead">Loading&hellip;</p>'}
 document.addEventListener('click',e=>{const t=e.target;
 
 
+ if(t.closest('a[href]'))return;
  const c=t.closest('[data-link]');if(c&&grid.contains(c))location.href=c.dataset.link;
 });
 grid.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-link]'))location.href=e.target.dataset.link});
